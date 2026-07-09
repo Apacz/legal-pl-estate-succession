@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "pl-legal-template-stub.v1",
+  "packId": "legal-pl-estate-succession",
+  "templateRef": "templates/asset_inventory.json",
+  "contentStatus": "stub_only",
+  "contentPolicy": "stub_inventory_only_no_full_legal_pleading_text",
+  "reviewLevel": "attorney_or_tax_advisor_review_required",
+  "description": "Committed stub artifact referenced by the pack manifest so local/store-mirror loaders can resolve the template reference. Full pleading or filing-ready text is intentionally excluded."
+}

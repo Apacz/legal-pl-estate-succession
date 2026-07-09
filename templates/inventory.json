@@ -1,0 +1,224 @@
+{
+  "schemaVersion": "pl-legal-template-inventory.v1",
+  "packId": "legal-pl-estate-succession",
+  "contentPolicy": "stub_inventory_only_no_full_legal_pleading_text",
+  "allowedTemplateTypes": [
+    "checklist",
+    "client_message",
+    "draft_skeleton",
+    "evidence_log",
+    "intake",
+    "memo",
+    "missing_information_request",
+    "tracker"
+  ],
+  "templates": [
+    {
+      "templateId": "TPL.PL.ESTATE.INTAKE.001",
+      "title": "Przyjęcie sprawy spadkowej",
+      "market": "PL",
+      "packId": "legal-pl-estate-succession",
+      "stage": "intake",
+      "templateType": "intake",
+      "variables": [
+        "matter_id",
+        "client_name",
+        "responsible_attorney",
+        "review_notes"
+      ],
+      "reviewLevel": "legal_operator_review_required",
+      "sourceRefs": [
+        "official_reference_placeholder",
+        "firm_review_required"
+      ],
+      "contentStatus": "stub_only"
+    },
+    {
+      "templateId": "TPL.PL.ESTATE.HEIRS_CHART.001",
+      "title": "Lista spadkobierców i uczestników",
+      "market": "PL",
+      "packId": "legal-pl-estate-succession",
+      "stage": "jurisdiction_and_matter_scope_check",
+      "templateType": "checklist",
+      "variables": [
+        "matter_id",
+        "client_name",
+        "responsible_attorney",
+        "review_notes"
+      ],
+      "reviewLevel": "legal_operator_review_required",
+      "sourceRefs": [
+        "official_reference_placeholder",
+        "firm_review_required"
+      ],
+      "contentStatus": "stub_only"
+    },
+    {
+      "templateId": "TPL.PL.ESTATE.DOC_REQUEST.001",
+      "title": "Lista dokumentów spadkowych",
+      "market": "PL",
+      "packId": "legal-pl-estate-succession",
+      "stage": "document_request",
+      "templateType": "missing_information_request",
+      "variables": [
+        "matter_id",
+        "client_name",
+        "responsible_attorney",
+        "review_notes"
+      ],
+      "reviewLevel": "legal_operator_review_required",
+      "sourceRefs": [
+        "official_reference_placeholder",
+        "firm_review_required"
+      ],
+      "contentStatus": "stub_only"
+    },
+    {
+      "templateId": "TPL.PL.ESTATE.COURT_APPLICATION_CHECKLIST.001",
+      "title": "Checklista wniosku sądowego lub notarialnego",
+      "market": "PL",
+      "packId": "legal-pl-estate-succession",
+      "stage": "required_document_check",
+      "templateType": "checklist",
+      "variables": [
+        "matter_id",
+        "client_name",
+        "responsible_attorney",
+        "review_notes"
+      ],
+      "reviewLevel": "legal_operator_review_required",
+      "sourceRefs": [
+        "official_reference_placeholder",
+        "firm_review_required"
+      ],
+      "contentStatus": "stub_only"
+    },
+    {
+      "templateId": "TPL.PL.ESTATE.INVENTORY.001",
+      "title": "Rejestr majątku i zobowiązań",
+      "market": "PL",
+      "packId": "legal-pl-estate-succession",
+      "stage": "required_document_check",
+      "templateType": "evidence_log",
+      "variables": [
+        "matter_id",
+        "client_name",
+        "responsible_attorney",
+        "review_notes",
+        "item_status",
+        "evidence_refs"
+      ],
+      "reviewLevel": "legal_operator_review_required",
+      "sourceRefs": [
+        "official_reference_placeholder",
+        "firm_review_required"
+      ],
+      "contentStatus": "stub_only"
+    },
+    {
+      "templateId": "TPL.PL.ESTATE.PARTITION_CHECKLIST.001",
+      "title": "Checklista działu spadku",
+      "market": "PL",
+      "packId": "legal-pl-estate-succession",
+      "stage": "draft_skeleton_preparation",
+      "templateType": "checklist",
+      "variables": [
+        "matter_id",
+        "client_name",
+        "responsible_attorney",
+        "review_notes"
+      ],
+      "reviewLevel": "legal_operator_review_required",
+      "sourceRefs": [
+        "official_reference_placeholder",
+        "firm_review_required"
+      ],
+      "contentStatus": "stub_only"
+    },
+    {
+      "templateId": "TPL.PL.ESTATE.ZACHOWEK_DEMAND_SKELETON.001",
+      "title": "Szkic wezwania o zachowek do weryfikacji",
+      "market": "PL",
+      "packId": "legal-pl-estate-succession",
+      "stage": "draft_skeleton_preparation",
+      "templateType": "draft_skeleton",
+      "variables": [
+        "matter_id",
+        "client_name",
+        "responsible_attorney",
+        "review_notes"
+      ],
+      "reviewLevel": "attorney_review_required",
+      "sourceRefs": [
+        "official_reference_placeholder",
+        "firm_review_required"
+      ],
+      "contentStatus": "stub_only",
+      "blockedOutputs": [
+        "filing_ready_pleading",
+        "final_legal_advice"
+      ]
+    },
+    {
+      "templateId": "TPL.PL.ESTATE.SD_Z2_REMINDER.001",
+      "title": "Przypomnienie SD-Z2 do sprawdzenia",
+      "market": "PL",
+      "packId": "legal-pl-estate-succession",
+      "stage": "tax_dependency_check_if_applicable",
+      "templateType": "client_message",
+      "variables": [
+        "matter_id",
+        "client_name",
+        "responsible_attorney",
+        "review_notes",
+        "tax_review_flag",
+        "tax_advisor_notes"
+      ],
+      "reviewLevel": "legal_operator_review_required",
+      "sourceRefs": [
+        "official_reference_placeholder",
+        "firm_review_required"
+      ],
+      "contentStatus": "stub_only",
+      "dependencyRefs": [
+        "tax-pl-sd-inheritance-donations"
+      ],
+      "blockedOutputs": [
+        "filing_ready_pleading",
+        "final_legal_advice",
+        "final_tax_conclusion",
+        "tax_filing"
+      ]
+    },
+    {
+      "templateId": "TPL.PL.ESTATE.INHERITED_PROPERTY_PIT_REVIEW.001",
+      "title": "Lista PIT przy sprzedaży odziedziczonej nieruchomości",
+      "market": "PL",
+      "packId": "legal-pl-estate-succession",
+      "stage": "tax_dependency_check_if_applicable",
+      "templateType": "checklist",
+      "variables": [
+        "matter_id",
+        "client_name",
+        "responsible_attorney",
+        "review_notes",
+        "tax_review_flag",
+        "tax_advisor_notes"
+      ],
+      "reviewLevel": "legal_operator_review_required",
+      "sourceRefs": [
+        "official_reference_placeholder",
+        "firm_review_required"
+      ],
+      "contentStatus": "stub_only",
+      "dependencyRefs": [
+        "tax-pl-pit-real-estate"
+      ],
+      "blockedOutputs": [
+        "filing_ready_pleading",
+        "final_legal_advice",
+        "final_tax_conclusion"
+      ]
+    }
+  ]
+}

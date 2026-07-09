@@ -1,0 +1,69 @@
+{
+  "channel": "apps",
+  "id": "legal-pl-estate-succession",
+  "key": "legal-pl-estate-succession",
+  "name": "legal-pl-estate-succession",
+  "title": "Spadki i testamenty",
+  "version": "0.1.0",
+  "type": "module",
+  "entry": "manifest.json",
+  "localStoreMirror": true,
+  "sourceOfTruth": "local_store_mirror_example",
+  "blockedByDefault": true,
+  "visibility": "local_store_mirror_example",
+  "public": true,
+  "buyable": true,
+  "packKind": "legal_matter",
+  "description": "Obsługa spraw spadkowych: krąg osób, testament, majątek, długi, darowizny, terminy i dokumenty do weryfikacji.",
+  "pack_family": "matter_specific_packs",
+  "store_mirror_example": true,
+  "source_of_truth": "local app-pack mirror example; future curated Robo Store package may supersede this copy",
+  "dependencies": [
+    "legal-pl",
+    "tax-pl-sd-inheritance-donations"
+  ],
+  "optionalDependencies": [
+    "tax-pl-pit-real-estate"
+  ],
+  "modules_required": [
+    "legal",
+    "documents",
+    "workflow",
+    "calendar",
+    "task",
+    "client"
+  ],
+  "jurisdiction": {
+    "country": "PL",
+    "notes": "Managed pilot / controlled operations"
+  },
+  "support_level": "Managed pilot / controlled operations",
+  "review_boundary": "candidate / reference / checklist / review-required",
+  "blocked_capabilities": [
+    "autonomous_legal_advice",
+    "autonomous_deadline_finalization",
+    "filing",
+    "service_of_process",
+    "trust_account_movement",
+    "tax_filing",
+    "final_legal_or_tax_conclusions"
+  ],
+  "hidden_by_default": false,
+  "sourceDistribution": "local_app_copy",
+  "storeMirror": true,
+  "canonicalStoreId": null,
+  "externalRepository": null,
+  "lastSyncedFromCanonical": null,
+  "editableLocally": true,
+  "publishToStore": false,
+  "usage": "installer_examples_smoke_tests_solution_validation",
+  "productionContentStatus": "local_example_not_final_production_legal_or_tax_content",
+  "requiresRoboStoreAvailability": false,
+  "files": [
+    "meta.json",
+    "manifest.json"
+  ],
+  "public_title": "Spadki i testamenty",
+  "public_description": "Obsługa spraw spadkowych: krąg osób, testament, majątek, długi, darowizny, terminy i dokumenty do weryfikacji.",
+  "public_category": "Prawo — sprawy kancelarii"
+}

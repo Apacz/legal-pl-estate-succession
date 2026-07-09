@@ -1,0 +1,298 @@
+{
+  "packageName": "legal-pl-estate-succession",
+  "displayName": "Spadki i testamenty",
+  "version": "0.1.0",
+  "schemaVersion": "dependency-aware-app-pack-manifest.v1",
+  "localStoreMirrorSchemaVersion": "local-store-mirror-pack.v1",
+  "scope": "matter_specific_packs",
+  "market": "PL",
+  "category": "legal_matter_pack",
+  "packKind": "legal_matter",
+  "jurisdictionScope": "national_with_local_procedure_review",
+  "setupMode": "managed_pilot_or_controlled_self_service_for_operations_only",
+  "sourceMode": "official_reference_and_firm_review",
+  "storeMirror": true,
+  "localStoreMirror": true,
+  "sourceOfTruth": "local_store_mirror_example",
+  "sourceOfTruthNotice": "Local/store-mirror example copy for IDE/process agents, installer loading, smoke tests, and solution-page validation; dedicated curated repositories may become publishing sources later.",
+  "blockedByDefault": true,
+  "visibility": "local_store_mirror_example",
+  "marketplace_status": "local_store_mirror_example",
+  "installVisibility": "visible_after_jurisdiction_selection",
+  "aiMode": "suggestion_only_with_review",
+  "outputMetadata": {
+    "adviceMode": "candidate_reference_checklist_only",
+    "reviewMode": "human_review_required",
+    "notLegalAdvice": true,
+    "notTaxAdvice": true
+  },
+  "blockedCapabilities": [
+    "autonomous_legal_advice",
+    "autonomous_deadline_finalization",
+    "live_efiling",
+    "live_service_of_process",
+    "live_trust_account_movement",
+    "autonomous_tax_filing",
+    "final_tax_conclusion"
+  ],
+  "capabilities": [
+    "Legal",
+    "Document",
+    "Workflow",
+    "Calendar",
+    "Task",
+    "Client"
+  ],
+  "dependsOn": [
+    "legal-pl",
+    "tax-pl-sd-inheritance-donations"
+  ],
+  "optionalDependencies": [
+    "tax-pl-pit-real-estate"
+  ],
+  "standaloneLegalSolution": false,
+  "taxDefinitionDependencies": [
+    {
+      "packId": "tax-pl-sd-inheritance-donations",
+      "mode": "required",
+      "purpose": "Required SD inheritance/donation checklist candidates, SD-Z2 reminders, and SD-3 document checklist tasks for estate/succession review."
+    },
+    {
+      "packId": "tax-pl-pit-real-estate",
+      "mode": "optional",
+      "purpose": "Optional inherited-property sale PIT checklist reminders when downstream sale is flagged."
+    }
+  ],
+  "capabilityHooks": [
+    "Legal",
+    "Document",
+    "Workflow",
+    "Calendar",
+    "Task",
+    "Client",
+    "Tax"
+  ],
+  "workflowStages": [
+    "intake",
+    "conflict_and_engagement_gate",
+    "jurisdiction_and_matter_scope_check",
+    "document_request",
+    "regulatory_source_match",
+    "tax_dependency_check_if_applicable",
+    "required_document_check",
+    "deadline_candidate_review",
+    "draft_skeleton_preparation",
+    "attorney_review",
+    "client_status_update",
+    "archive"
+  ],
+  "rules": [
+    {
+      "id": "legal_pl_estate_succession_deadline_checklist",
+      "type": "deadline_checklist",
+      "output": "candidate_deadline_checklist",
+      "reviewMode": "human_review_required",
+      "sourceRefs": [
+        "apps/legal-pl-estate-succession/manifest.json",
+        "apps/legal-pl-estate-succession/meta.json"
+      ],
+      "outputMode": "candidate_review_required"
+    }
+  ],
+  "blockers": [
+    "RM-PACKS-003.autonomous_legal_advice_blocked",
+    "RM-PACKS-003.autonomous_deadline_finalization_blocked",
+    "RM-PACKS-003.filing_or_service_of_process_blocked",
+    "RM-PACKS-003.trust_account_movement_blocked",
+    "RM-PACKS-003.tax_filing_and_final_tax_conclusions_blocked",
+    "RM-PACKS-003.review_required_for_all_legal_tax_outputs"
+  ],
+  "legalTaxSafety": [
+    "autonomous_legal_advice",
+    "autonomous_deadline_finalization",
+    "filing",
+    "service_of_process",
+    "trust_account_movement",
+    "tax_filing",
+    "final_legal_or_tax_conclusions"
+  ],
+  "activationFlags": [
+    "inherited_property_sale_flagged"
+  ],
+  "blocked_capabilities": [
+    "autonomous_legal_advice",
+    "autonomous_deadline_finalization",
+    "filing",
+    "service_of_process",
+    "trust_account_movement",
+    "tax_filing",
+    "final_legal_or_tax_conclusions",
+    "sdz2_filing",
+    "sd3_filing",
+    "sdzp_filing",
+    "pit39_filing",
+    "final_tax_group_determination",
+    "final_exemption_decision",
+    "final_taxable_income_calculation"
+  ],
+  "sharedGuardrailsRef": "RM-PACKS-003",
+  "sharedBlockersVersion": "legal_tax_pack_blockers.v1",
+  "taxOutputPolicy": {
+    "mode": "review_required_hint_only",
+    "finalTaxConclusionsAllowed": false,
+    "taxFilingAllowed": false,
+    "ruleDefinitionDuplicationAllowed": false
+  },
+  "legalRiskBoundaries": {
+    "legalAdviceBoundary": "Suggestion-only operational checklist support; outputs are not legal advice and require attorney review.",
+    "attorneyReviewRequired": true,
+    "jurisdictionReviewRequired": true,
+    "autonomousDeadlineFinalizationDisabled": true,
+    "filingAndServiceOfProcessDisabled": true,
+    "trustAccountMovementDisabled": true,
+    "taxFilingDisabled": true,
+    "finalLegalOrTaxConclusionsDisabled": true
+  },
+  "taxRuleDefinitions": [],
+  "dependencyPolicy": {
+    "required": "block_install_when_absent",
+    "optional": "graceful_degraded_state_when_absent",
+    "degradedState": {
+      "status": "degraded_optional_tax_context_missing",
+      "allowedOutputs": "non-final checklist and review-required hints only"
+    }
+  },
+  "description": "Obsługa spraw spadkowych: krąg osób, testament, majątek, długi, darowizny, terminy i dokumenty do weryfikacji.",
+  "dependencies": {
+    "required": [
+      {
+        "id": "tax-pl-sd-inheritance-donations",
+        "type": "tax_pack",
+        "enforcement": "block_install_when_absent"
+      }
+    ],
+    "optional": [
+      {
+        "type": "tax_pack",
+        "gracefulDegradedState": true,
+        "id": "tax-pl-pit-real-estate",
+        "when": "inherited_real_estate_sale_flagged",
+        "degradedState": "seller-side PIT review hint unavailable; continue with attorney/tax-advisor checklist"
+      }
+    ],
+    "futureOptional": []
+  },
+  "localStoreMirrorDependencies": [
+    "tax-pl-sd-inheritance-donations",
+    {
+      "name": "tax-pl-pit-real-estate",
+      "optional": true
+    }
+  ],
+  "sourceRefs": [
+    "local_store_mirror_example",
+    "apps/legal-pl-estate-succession/meta.json"
+  ],
+  "templateRefs": [
+    "templates/inventory.json",
+    "templates/pack-readiness.json"
+  ],
+  "ruleSeedRefs": [],
+  "outputs": {
+    "legal": "candidate_reference_checklist_review_required",
+    "tax": "review_required_hint_only_from_tax_pack_dependencies"
+  },
+  "exports": {
+    "templateInventory": "templates/inventory.json"
+  },
+  "templateInventoryRef": "templates/inventory.json",
+  "automationMode": "assistive_candidate_only",
+  "autonomousLegalAutomation": false,
+  "storeMetadata": {
+    "slug": "spadki-testamenty",
+    "localStoreMirrorExample": true,
+    "sourceOfTruth": "local mirror example, not the only source of truth",
+    "packageFamily": "matter_specific_packs",
+    "sourceDistribution": "local_app_copy",
+    "storeMirror": true,
+    "canonicalStoreId": null,
+    "externalRepository": null,
+    "lastSyncedFromCanonical": null,
+    "editableLocally": true,
+    "publishToStore": false,
+    "usage": "installer_examples_smoke_tests_solution_validation",
+    "productionContentStatus": "local_example_not_final_production_legal_or_tax_content",
+    "requiresRoboStoreAvailability": false,
+    "publicName": "Spadki i testamenty",
+    "solutionPage": "/solution/legal-office-pl/spadki-testamenty"
+  },
+  "id": "legal-pl-estate-succession",
+  "slug": "spadki-testamenty",
+  "publicName": "Spadki i testamenty",
+  "title": "Spadki i testamenty",
+  "solutionFamily": "Legal Office PL",
+  "solutionPage": "/solution/legal-office-pl/spadki-testamenty",
+  "publicContent": {
+    "shortDescription": "Obsługa spraw spadkowych: krąg osób, testament, majątek, długi, darowizny, terminy i dokumenty do weryfikacji.",
+    "caseWorkflow": [
+      {
+        "name": "Przyjęcie sprawy spadkowej",
+        "description": "Kancelaria rejestruje dane spadkodawcy, osoby zgłaszającej sprawę, potencjalnych spadkobierców i obecny etap sprawy."
+      },
+      {
+        "name": "Testament, krąg osób i dokumenty stanu cywilnego",
+        "description": "System porządkuje testament lub informację o jego braku, akty stanu cywilnego i dane osób powiązanych ze sprawą."
+      },
+      {
+        "name": "Majątek, długi i darowizny",
+        "description": "Kancelaria tworzy listę składników majątku, zobowiązań, darowizn i wcześniejszych rozporządzeń."
+      },
+      {
+        "name": "Lista braków i terminy do sprawdzenia",
+        "description": "System przygotowuje listę dokumentów do uzupełnienia oraz propozycje terminów, które wymagają zatwierdzenia przez kancelarię."
+      },
+      {
+        "name": "Weryfikacja przez prawnika",
+        "description": "Prawnik potwierdza zakres sprawy, kompletność dokumentów i dalsze kroki."
+      }
+    ],
+    "exampleDocuments": [
+      "akt zgonu",
+      "testament lub informacja o jego braku",
+      "akty stanu cywilnego",
+      "dane spadkobierców i uczestników sprawy",
+      "dokumenty dotyczące nieruchomości",
+      "dokumenty rachunków, udziałów, pojazdów lub innych składników majątku",
+      "dokumenty dotyczące zadłużenia",
+      "umowy darowizn",
+      "korespondencja z rodziną, sądem lub notariuszem",
+      "pełnomocnictwo",
+      "formularze i checklisty podatkowe do weryfikacji, jeśli dotyczą sprawy"
+    ],
+    "checklists": [
+      "lista osób powiązanych ze sprawą",
+      "rejestr majątku i zobowiązań",
+      "checklista dokumentów spadkowych",
+      "lista braków do klienta",
+      "propozycje terminów do zatwierdzenia",
+      "przypomnienia podatkowe jako materiał do sprawdzenia",
+      "notatka robocza dla prawnika"
+    ],
+    "verificationPoints": [
+      "potwierdzenie zakresu sprawy",
+      "weryfikacja kręgu osób",
+      "sprawdzenie dokumentów i terminów",
+      "akceptacja listy majątku, długów i darowizn",
+      "weryfikacja wszystkich sugestii SD/PIT"
+    ],
+    "taxNotes": "Paczka może zawierać checklisty SD-Z2 lub SD-3 jako materiały do sprawdzenia. Przypomnienia PIT mogą pojawić się tylko wtedy, gdy oznaczono sprzedaż odziedziczonej nieruchomości. System nie tworzy finalnej oceny podatkowej i nie składa deklaracji.",
+    "safetyRestrictions": [
+      "system nie udziela porad prawnych ani podatkowych",
+      "system nie podejmuje decyzji za kancelarię",
+      "system nie wysyła samodzielnie pism",
+      "system nie potwierdza finalnie terminów bez człowieka",
+      "system nie wylicza finalnych podatków",
+      "system nie składa deklaracji"
+    ]
+  }
+}

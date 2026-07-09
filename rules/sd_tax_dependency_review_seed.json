@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "pl-legal-rule-seed-stub.v1",
+  "packId": "legal-pl-estate-succession",
+  "ruleSeedRef": "rules/sd_tax_dependency_review_seed.json",
+  "contentStatus": "stub_only",
+  "reviewLevel": "firm_review_required",
+  "description": "Committed stub rule-seed artifact referenced by the pack manifest so local/store-mirror loaders can resolve the seed reference. It does not define legal or tax conclusions."
+}
